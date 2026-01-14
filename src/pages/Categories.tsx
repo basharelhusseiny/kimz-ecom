@@ -3,6 +3,7 @@ import { Col, Container, Row } from "react-bootstrap";
 import { useAppSelector, useAppDispatch } from "@/hooks/redux";
 import { getCategories } from "@/store/slices/categories/thunk";
 import { Category } from "@/components/eCom";
+import { Heading } from "@/components/ui";
 
 const Categories = () => {
   const dispatch = useAppDispatch();
@@ -18,6 +19,7 @@ const Categories = () => {
   if (error) return <h2>Error: {error}</h2>;
   return (
     <Container>
+      <Heading>Categories</Heading>
       <Row>
         {categories?.map((category) => (
           <Col
